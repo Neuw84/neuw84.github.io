@@ -172,7 +172,7 @@
         return box.children;
       })
       .catch(function () {
-        box.appendChild(el('p', 'repos-note', 'Unable to load repositories right now — they are all on github.com/Neuw84.'));
+        box.appendChild(el('p', 'repos-note', box.dataset.error || 'Unable to load repositories right now — they are all on github.com/Neuw84.'));
         return [];
       });
   }

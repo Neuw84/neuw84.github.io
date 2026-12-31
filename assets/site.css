@@ -125,7 +125,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: -0.02em;
 }
 .brand span { color: var(--ink-soft); white-space: nowrap; }
-.site-nav { display: flex; gap: 1.5rem; }
+.site-nav { display: flex; align-items: center; gap: 1.5rem; }
 .site-nav a {
   text-decoration: none;
   color: var(--ink-soft);
@@ -133,6 +133,8 @@ img { display: block; max-width: 100%; }
   transition: color 0.2s;
 }
 .site-nav a:hover { color: var(--signal); }
+.site-nav a.lang { color: var(--ink); border: 1px solid var(--rule); border-radius: 999px; padding: 0.1rem 0.55rem; }
+.site-nav a.lang:hover { color: var(--signal); border-color: var(--signal); }
 
 /* ---------- Hero ---------- */
 
