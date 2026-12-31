@@ -12,6 +12,12 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Remember an explicit language choice so the home page does not redirect against it.
+  var langLink = document.querySelector('.site-nav a.lang');
+  if (langLink) langLink.addEventListener('click', function () {
+    try { localStorage.setItem('lang', langLink.getAttribute('hreflang')); } catch (e) {}
+  });
+
   /* ------------------------------------------------------------------ *
    * Contour map: a drifting noise field drawn as isolines (marching
    * squares). The terrain rises under the pointer.

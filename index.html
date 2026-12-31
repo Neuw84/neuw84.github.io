@@ -2,6 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Spanish browsers go to /es/ unless the visitor has picked a language with the EN/ES switch.
+      try {
+        var lang = localStorage.getItem('lang') || (/^es\b/i.test(navigator.language || '') ? 'es' : 'en');
+        if (lang === 'es') location.replace('es/' + location.search + location.hash);
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
