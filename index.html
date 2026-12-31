@@ -1,272 +1,226 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth-dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="color-scheme" content="dark">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1715" media="(prefers-color-scheme: dark)" />
     <title>Ángel Conde Manjón · Data & AI · AWS</title>
     <meta name="description" content="Ángel Conde Manjón — Senior Partner Solutions Architect (Data & AI) helping partners build on AWS analytics, Spark, Iceberg, EMR Serverless, and GenAI grounded in your data." />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@twind/core@1.1.3/+esm" as="script" crossorigin="anonymous">
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@twind/preset-tailwind@1.1.4/+esm" as="script" crossorigin="anonymous">
-    <!-- Tailwind via CDN -->
-    
- <script type="module">
-     import { install } from "https://cdn.jsdelivr.net/npm/@twind/core@1.1.3/+esm";
-     import presetTailwind from "https://cdn.jsdelivr.net/npm/@twind/preset-tailwind@1.1.4/+esm";
-      install({
-        presets: [presetTailwind()],
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: { brand: { DEFAULT: '#2563eb', dark:'#1d4ed8' } }
-          }
-        }
-      });
-    </script>
-    <style>
-    <style>
-      /* glassy panels and gradients */
-      .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,0.06); }
-      .gradient { background: radial-gradient(60% 80% at 20% 10%, rgba(37,99,235,.25), transparent 60%), radial-gradient(60% 80% at 80% 0%, rgba(16,185,129,.18), transparent 50%); }
-      @media (prefers-color-scheme: dark) {
-        .gradient { background: radial-gradient(60% 80% at 20% 10%, rgba(37,99,235,.18), transparent 60%), radial-gradient(60% 80% at 80% 0%, rgba(16,185,129,.12), transparent 50%); }
-      }
-      .hero-photo { width: 16rem; height: 16rem; object-fit: cover; border-radius: 1.5rem; }
-
-    </style>
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script>document.documentElement.classList.add('js');</script>
   </head>
-  <body class="bg-slate-950 text-slate-100 selection:bg-brand/40 selection:text-white">
-    <!-- Navigation -->
-    <header class="sticky top-0 z-50 bg-slate-950/70 backdrop-blur border-b border-white/5">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <a href="#" class="font-semibold tracking-tight">acmanjon - Sr. PSA at AWS & Flow Master</a>
-        <nav class="hidden sm:flex gap-6 text-sm text-slate-300">
-          <a href="#about" class="hover:text-white">About</a>
-          <a href="#expertise" class="hover:text-white">Expertise</a>
-          <a href="#experience" class="hover:text-white">Experience</a>
-          <a href="#content" class="hover:text-white">Content</a>
-          <a href="#opensource" class="hover:text-white">Open&nbsp;Source</a>
-          <a href="#contact" class="hover:text-white">Contact</a>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="#top" class="brand"><b>acmanjon</b><span class="mono">Sr. PSA at AWS &amp; Flow Master</span></a>
+        <nav class="site-nav mono" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#experience">Experience</a>
+          <a href="#content">Content</a>
+          <a href="#opensource">Open&nbsp;Source</a>
+          <a href="#contact" class="keep">Contact</a>
         </nav>
       </div>
     </header>
-    <!-- Hero -->
-    <section class="gradient relative overflow-hidden">
-      <div class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-12 gap-10 items-center">
-        <div class="md:col-span-7">
-          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Ángel Conde Manjón</h1>
-          <p class="mt-4 text-lg md:text-xl text-slate-300">
-            Senior Partner Solutions Architect — <span class="text-brand">Data & AI @ AWS</span>. I help partners build analytics platforms with Spark, Iceberg, EMR Serverless, and GenAI grounded in your data.
-          </p>
-          <div class="mt-6 flex gap-3">
-            <a href="#contact" class="px-5 py-3 rounded-2xl bg-brand hover:bg-brand-dark transition shadow-lg shadow-brand/20 font-semibold">Get in touch</a>
-            <a href="#content" class="px-5 py-3 rounded-2xl border border-white/10 hover:border-white/20">Featured content</a>
-          </div>
-          <div class="mt-5 text-slate-400 text-sm">Madrid · Bilbao · Remote EMEA</div>
-        </div>
-        <div class="md:col-span-5">
-          <div class="relative w-56 h-56 md:w-64 md:h-64 mx-auto rounded-3xl overflow-hidden ring-1 ring-white/10 shadow-xl">
-            <!-- fallback: uses favicon if picture missing -->
-            <img class="hero-photo" src="assets/me.jpg" alt="Ángel Conde Manjón" class="w-full h-full object-cover" loading="lazy" onerror="this.src='assets/favicon.svg'" />
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- About -->
-    <section id="about" class="max-w-6xl mx-auto px-4 py-16">
-      <div class="grid md:grid-cols-12 gap-10 items-start">
-        <div class="md:col-span-7">
-          <h2 class="text-2xl md:text-3xl font-bold">About</h2>
-          <p class="mt-4 text-slate-300">Ph.D. in Computer Science. I specialize in building high‑performance, open data platforms on AWS: Iceberg‑based lakes, serverless Spark, streaming with Kafka, and production‑grade AI/ML foundations.</p>
-          <p class="mt-3 text-slate-300">I collaborate with AWS Partners across EMEA—helping them design, benchmark, and take to market Data & AI solutions.</p>
-          <p class="mt-3 text-slate-300">When I’m not sat at my desk I am very active and spend most of my time outdoors. I do a lot of sports, such as mountain biking, surfing, hiking, running or snowboarding.</p>
-          <p class="mt-3 text-slate-300">Apart from doing sports, I like to watch TV series 🍿 and landscape photography.</p>
 
-        </div>
-        <div class="md:col-span-5">
-          <div class="glass rounded-3xl p-6 border border-white/10">
-            <h3 class="font-semibold">Focus areas</h3>
-            <ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-slate-300">
-              <li>Apache Spark</li>
-              <li>Apache Iceberg · S3 Tables</li>
-              <li>EMR Serverless · Glue</li>
-              <li>Kinesis · Kafka</li>
-              <li>Redshift · Athena</li>
-              <li>Machine Learning -> GenAI + your data</li>
-            </ul>
+    <main id="top">
+      <section class="hero">
+        <canvas id="contours" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <div>
+            <p class="coords mono" data-reveal><span>Vitoria-Gasteiz 42.85°N 2.67°W</span><span>Madrid 40.42°N 3.70°W</span><span>Remote EMEA</span></p>
+            <h1 aria-label="Ángel Conde Manjón"><span class="w" aria-hidden="true"><span>Ángel</span></span> <span class="w" aria-hidden="true"><span>Conde</span></span> <span class="w" aria-hidden="true"><span>Manjón</span></span></h1>
+            <p class="lede" data-reveal>Senior Partner Solutions Architect — <strong>Data &amp; AI @ AWS</strong>. I help partners build analytics platforms with Spark, Iceberg, EMR Serverless, and GenAI grounded in your data.</p>
+            <div class="actions" data-reveal>
+              <a href="#contact" class="btn btn-solid">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+              <a href="#content" class="btn btn-line">Featured content</a>
+            </div>
           </div>
+          <figure class="print">
+            <img src="assets/me.jpg" alt="Ángel Conde Manjón speaking on stage at AWS Summit Madrid" width="800" height="800" onerror="this.src='assets/favicon.svg'" />
+            <figcaption class="mono"><span>AWS Summit</span><span>Madrid · 2022</span></figcaption>
+          </figure>
         </div>
-      </div>
-      
-    </section>
-    <!-- Expertise -->
-    <section id="expertise" class="max-w-6xl mx-auto px-4 py-16 border-t border-white/5">
-      <h2 class="text-2xl md:text-3xl font-bold">What I do best</h2>
-      <div class="mt-8 grid md:grid-cols-3 gap-6">
-        <div class="glass rounded-3xl p-6 border border-white/10">
-          <h3 class="font-semibold">Modern data platforms</h3>
-          <p class="mt-2 text-slate-300 text-sm">Designing LakeHouse architectures on S3 with robust governance.</p>
-        </div>
-        <div class="glass rounded-3xl p-6 border border-white/10">
-          <h3 class="font-semibold">High‑performance Spark</h3>
-          <p class="mt-2 text-slate-300 text-sm">Optimizing Spark jobs, leveraging Gluten/Velox or other native platforms, and solving data‑skew and shuffle bottlenecks.</p>
-        </div>
-        <div class="glass rounded-3xl p-6 border border-white/10">
-          <h3 class="font-semibold">AI with your data</h3>
-          <p class="mt-2 text-slate-300 text-sm">Blueprints to differentiate GenAI apps by grounding with enterprise data via AWS analytics and managed databases.</p>
-        </div>
-      </div>
-      
-    </section>
-    <!-- Experience -->
-    <section id="experience" class="max-w-6xl mx-auto px-4 py-16 border-t border-white/5">
-      <h2 class="text-2xl md:text-3xl font-bold">Experience</h2>
-      <ol class="mt-8 relative border-l border-white/10 pl-6 space-y-10">
-        <li class="relative">
-          <span class="absolute left-[-1.5rem] -translate-x-1/2 top-2.5 w-3.5 h-3.5 rounded-full bg-brand ring-2 ring-white/10"></span>
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="font-semibold">Amazon Web Services — Sr. Partner Solutions Architect (Data & AI)</h3>
-            <span class="text-xs text-slate-400">Aug 2021 – Present</span>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">Partner‑facing specialist for Data & AI across EMEA. Enable Iceberg‑based lakes, EMR Serverless, Glue, Redshift, Athena, and GenAI foundations.</p>
-        </li>
-        <li class="relative">
-          <span class="absolute left-[-1.5rem] -translate-x-1/2 top-2.5 w-3.5 h-3.5 rounded-full bg-brand/70 ring-2 ring-white/10"></span>
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="font-semibold">IKERLAN — Data Analytics & AI Team Lead</h3>
-            <span class="text-xs text-slate-400">May 2019 – Jul 2021</span>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">Led the Data & AI team delivering industrial analytics and edge‑to‑cloud solutions with streaming and ML at scale.</p>
-        </li>
-        <li class="relative">
-          <span class="absolute left-[-1.5rem] -translate-x-1/2 top-2.5 w-3.5 h-3.5 rounded-full bg-brand/50 ring-2 ring-white/10"></span>
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="font-semibold">IKERLAN — Dev Ops & Data Engineer</h3>
-            <span class="text-xs text-slate-400">Sep 2015 – Jul 2019</span>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">Built data ingestion and processing platforms; automation and CI/CD for analytics workloads.</p>
-        </li>
-        <li class="relative">
-          <span class="absolute left-[-1.5rem] -translate-x-1/2 top-2.5 w-3.5 h-3.5 rounded-full bg-brand/30 ring-2 ring-white/10"></span>
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="font-semibold">University of the Basque Country — Researcher</h3>
-            <span class="text-xs text-slate-400">Sep 2010 – Sep 2015</span>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">Researcher at Galan research group on Natural Language Processing & Big Data for Smart tutoring systems.</p>
-        </li>
+      </section>
 
-      </ol>
-    </section>
-    <!-- Content (Writing, Medium, Publications) -->
-    <section id="content" class="max-w-6xl mx-auto px-4 py-16 border-t border-white/5">
-      <div class="flex items-center justify-between gap-4 mb-6">
-        <h2 class="text-2xl md:text-3xl font-bold">Content</h2>
-        <div class="flex gap-3">
-          <a href="https://scholar.google.es/citations?user=RcnJ168AAAAJ&hl=es" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl border border-white/10 hover:border-white/20 text-sm transition">Google Scholar</a>
-          <a href="https://www.slideshare.net/AngelCondeManjon" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl border border-white/10 hover:border-white/20 text-sm transition">SlideShare</a>
-        </div>
-      </div>
-      <p class="text-slate-300 text-sm mb-8">I like to write about technology on AWS blogs, LinkedIn or Medium. You can also see my public research publications and slides.</p> 
-      <!-- Grid of content cards -->
-      <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- AWS Big Data Blog posts -->
-        <a class="block group rounded-3xl p-6 glass border border-white/10" href="https://aws.amazon.com/blogs/big-data/detect-and-handle-data-skew-on-aws-glue/" target="_blank" rel="noopener">
-          <h3 class="font-semibold group-hover:underline">Detect & handle data skew on AWS Glue</h3>
-          <p class="mt-2 text-slate-300 text-sm">Techniques and configurations to mitigate skew and improve Spark job reliability on Glue.</p>
-          <span class="mt-3 inline-block text-xs text-slate-400">AWS Big Data Blog</span>
-        </a>
-        <a class="block group rounded-3xl p-6 glass border border-white/10" href="https://aws.amazon.com/blogs/big-data/differentiate-generative-ai-applications-with-your-data-using-aws-analytics-and-managed-databases/" target="_blank" rel="noopener">
-          <h3 class="font-semibold group-hover:underline">Differentiate GenAI with your data</h3>
-          <p class="mt-2 text-slate-300 text-sm">Blueprints to ground GenAI with enterprise data using AWS analytics and managed databases.</p>
-          <span class="mt-3 inline-block text-xs text-slate-400">AWS Big Data Blog</span>
-        </a>
-        <!-- Medium posts -->
-        <a class="block group rounded-3xl p-6 glass border border-white/10" href="https://medium.com/@neuw84/using-debezium-and-kafka-connect-with-iceberg-part-ii-99da26150610" target="_blank" rel="noopener">
-          <h3 class="font-semibold group-hover:underline">Debezium & Kafka with Iceberg (Part II)</h3>
-          <p class="mt-2 text-slate-300 text-sm">Moving CDC into a native AWS stack: Glue, Aurora, MSK Connect & S3 Tables.</p>
-          <span class="mt-3 inline-block text-xs text-slate-400">Medium</span>
-        </a>
-        <a class="block group rounded-3xl p-6 glass border border-white/10" href="https://medium.com/@neuw84/using-debezium-and-kafka-connect-with-iceberg-part-i-53bd06586661" target="_blank" rel="noopener">
-          <h3 class="font-semibold group-hover:underline">Debezium & Kafka with Iceberg (Part I)</h3>
-          <p class="mt-2 text-slate-300 text-sm">Build a modern data pipeline with Debezium for CDC, Kafka messaging, Iceberg tables and MinIO storage.</p>
-          <span class="mt-3 inline-block text-xs text-slate-400">Medium</span>
-        </a>
-        <a class="block group rounded-3xl p-6 glass border border-white/10" href="https://medium.com/@neuw84/using-s3-tables-with-iceberg-java-api-92ce6fda3ca" target="_blank" rel="noopener">
-          <h3 class="font-semibold group-hover:underline">Using S3 Tables with Iceberg Java API</h3>
-          <p class="mt-2 text-slate-300 text-sm">An introduction to the Iceberg REST catalog for S3 tables and examples of creating and manipulating tables via the Java API.</p>
-          <span class="mt-3 inline-block text-xs text-slate-400">Medium</span>
-        </a>
-        <a class="block group rounded-3xl p-6 glass border border-white/10" href="https://medium.com/@neuw84/how-to-use-neuronal-plugin-on-amazon-opensearch-a6cd7481b3e9" target="_blank" rel="noopener">
-          <h3 class="font-semibold group-hover:underline">OpenSearch Neuronal plugin</h3>
-          <p class="mt-2 text-slate-300 text-sm">Configure the ML-based Neuronal plugin to improve search, contrasting MLT and k‑NN approaches.</p>
-          <span class="mt-3 inline-block text-xs text-slate-400">Medium</span>
-        </a>
-
-      </div>
-    </section>
-    <!-- Open Source Projects -->
-    <section id="opensource" class="max-w-6xl mx-auto px-4 py-16 border-t border-white/5">
-      <h2 class="text-2xl md:text-3xl font-bold">Open source projects</h2>
-      <p class="mt-2 text-slate-300 text-sm">I contribute to and maintain open source projects around Spark, Iceberg, streaming and data engineering. Here are a repositories:</p>
-      <div id="repos" class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-    
-    <!-- Contact -->
-    <section id="contact" class="max-w-6xl mx-auto px-4 py-16 border-t border-white/5">
-      <div class="grid md:grid-cols-12 gap-10 items-center">
-        <div class="md:col-span-7">
-          <h2 class="text-2xl md:text-3xl font-bold">Let’s build something impactful</h2>
-          <p class="mt-3 text-slate-300">Reach out for architecture reviews, enablement, or to collaborate on Data & AI content.</p>
-          <div class="mt-6 flex gap-3">          
-            <a class="px-5 py-3 rounded-2xl border border-white/10" href="https://www.linkedin.com/in/acmanjon" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="px-5 py-3 rounded-2xl border border-white/10" href="https://x.com/Neuw84" target="_blank" rel="noopener">X/Twitter</a>
-            <a class="px-5 py-3 rounded-2xl border border-white/10" href="https://instagram.com/acmanjon" target="_blank" rel="noopener">Instagram</a>
+      <section id="about" class="section">
+        <div class="wrap about">
+          <div>
+            <div class="section-head"><h2 data-reveal>About</h2></div>
+            <div class="prose" data-reveal>
+              <p>Ph.D. in Computer Science. I specialize in building high‑performance, open data platforms on AWS: Iceberg‑based lakes, serverless Spark, streaming with Kafka, and production‑grade AI/ML foundations.</p>
+              <p>I collaborate with AWS Partners across EMEA—helping them design, benchmark, and take to market Data &amp; AI solutions.</p>
+              <p>When I’m not sat at my desk I am very active and spend most of my time outdoors. I do a lot of sports, such as mountain biking, surfing, hiking, running or snowboarding.</p>
+              <p>Apart from doing sports, I like to watch TV series 🍿 and landscape photography.</p>
+            </div>
           </div>
-        </div>        
-      </div>
-    </section>
-    <footer class="border-t border-white/5">
-      <div class="max-w-6xl mx-auto px-4 py-10 text-sm text-slate-400 flex items-center justify-between">
+          <div data-reveal>
+            <h3 class="flow-title mono">Focus areas, in the order data flows</h3>
+            <ol class="flow">
+              <li><i class="node"></i><span class="stage mono">Ingest</span><span class="tech">Kinesis · Kafka</span></li>
+              <li><i class="node"></i><span class="stage mono">Process</span><span class="tech">Apache Spark · EMR Serverless · Glue</span></li>
+              <li><i class="node"></i><span class="stage mono">Store</span><span class="tech">Apache Iceberg · S3 Tables</span></li>
+              <li><i class="node"></i><span class="stage mono">Query</span><span class="tech">Redshift · Athena</span></li>
+              <li><i class="node"></i><span class="stage mono">Apply</span><span class="tech">Machine Learning → GenAI + your data</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="expertise" class="section">
+        <div class="wrap">
+          <div class="section-head"><h2 data-reveal>What I do best</h2></div>
+          <div class="trio">
+            <article data-reveal>
+              <span class="mono">Lakehouse</span>
+              <h3>Modern data platforms</h3>
+              <p>Designing LakeHouse architectures on S3 with robust governance.</p>
+            </article>
+            <article data-reveal>
+              <span class="mono">Performance</span>
+              <h3>High‑performance Spark</h3>
+              <p>Optimizing Spark jobs, leveraging Gluten/Velox or other native platforms, and solving data‑skew and shuffle bottlenecks.</p>
+            </article>
+            <article data-reveal>
+              <span class="mono">GenAI</span>
+              <h3>AI with your data</h3>
+              <p>Blueprints to differentiate GenAI apps by grounding with enterprise data via AWS analytics and managed databases.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <div class="wrap">
+          <div class="section-head"><h2 data-reveal>Experience</h2></div>
+          <ol class="route">
+            <span class="route-rail" aria-hidden="true"><i></i></span>
+            <li data-reveal>
+              <span class="when mono">Aug 2021 – Present</span>
+              <div class="what">
+                <h3>Amazon Web Services</h3>
+                <p class="role">Sr. Partner Solutions Architect (Data &amp; AI)</p>
+                <p>Partner‑facing specialist for Data &amp; AI across EMEA. Enable Iceberg‑based lakes, EMR Serverless, Glue, Redshift, Athena, and GenAI foundations.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="when mono">May 2019 – Jul 2021</span>
+              <div class="what">
+                <h3>IKERLAN</h3>
+                <p class="role">Data Analytics &amp; AI Team Lead</p>
+                <p>Led the Data &amp; AI team delivering industrial analytics and edge‑to‑cloud solutions with streaming and ML at scale.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="when mono">Sep 2015 – Jul 2019</span>
+              <div class="what">
+                <h3>IKERLAN</h3>
+                <p class="role">Dev Ops &amp; Data Engineer</p>
+                <p>Built data ingestion and processing platforms; automation and CI/CD for analytics workloads.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="when mono">Sep 2010 – Sep 2015</span>
+              <div class="what">
+                <h3>University of the Basque Country</h3>
+                <p class="role">Researcher</p>
+                <p>Researcher at Galan research group on Natural Language Processing &amp; Big Data for Smart tutoring systems.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="content" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 data-reveal>Content</h2>
+              <p data-reveal style="margin-top:1rem">I like to write about technology on AWS blogs, LinkedIn or Medium. You can also see my public research publications and slides.</p>
+            </div>
+            <div class="text-links mono" data-reveal>
+              <a href="https://scholar.google.es/citations?user=RcnJ168AAAAJ&hl=es" target="_blank" rel="noopener">Google Scholar ↗</a>
+              <a href="https://www.slideshare.net/AngelCondeManjon" target="_blank" rel="noopener">SlideShare ↗</a>
+            </div>
+          </div>
+          <div class="index">
+            <a href="https://aws.amazon.com/blogs/big-data/detect-and-handle-data-skew-on-aws-glue/" target="_blank" rel="noopener" data-reveal>
+              <span class="src mono">AWS Big Data Blog</span>
+              <h3>Detect & handle data skew on AWS Glue</h3>
+              <span class="arr" aria-hidden="true">↗</span>
+              <p>Techniques and configurations to mitigate skew and improve Spark job reliability on Glue.</p>
+            </a>
+            <a href="https://aws.amazon.com/blogs/big-data/differentiate-generative-ai-applications-with-your-data-using-aws-analytics-and-managed-databases/" target="_blank" rel="noopener" data-reveal>
+              <span class="src mono">AWS Big Data Blog</span>
+              <h3>Differentiate GenAI with your data</h3>
+              <span class="arr" aria-hidden="true">↗</span>
+              <p>Blueprints to ground GenAI with enterprise data using AWS analytics and managed databases.</p>
+            </a>
+            <a href="https://medium.com/@neuw84/using-debezium-and-kafka-connect-with-iceberg-part-ii-99da26150610" target="_blank" rel="noopener" data-reveal>
+              <span class="src mono">Medium</span>
+              <h3>Debezium & Kafka with Iceberg (Part II)</h3>
+              <span class="arr" aria-hidden="true">↗</span>
+              <p>Moving CDC into a native AWS stack: Glue, Aurora, MSK Connect & S3 Tables.</p>
+            </a>
+            <a href="https://medium.com/@neuw84/using-debezium-and-kafka-connect-with-iceberg-part-i-53bd06586661" target="_blank" rel="noopener" data-reveal>
+              <span class="src mono">Medium</span>
+              <h3>Debezium & Kafka with Iceberg (Part I)</h3>
+              <span class="arr" aria-hidden="true">↗</span>
+              <p>Build a modern data pipeline with Debezium for CDC, Kafka messaging, Iceberg tables and MinIO storage.</p>
+            </a>
+            <a href="https://medium.com/@neuw84/using-s3-tables-with-iceberg-java-api-92ce6fda3ca" target="_blank" rel="noopener" data-reveal>
+              <span class="src mono">Medium</span>
+              <h3>Using S3 Tables with Iceberg Java API</h3>
+              <span class="arr" aria-hidden="true">↗</span>
+              <p>An introduction to the Iceberg REST catalog for S3 tables and examples of creating and manipulating tables via the Java API.</p>
+            </a>
+            <a href="https://medium.com/@neuw84/how-to-use-neuronal-plugin-on-amazon-opensearch-a6cd7481b3e9" target="_blank" rel="noopener" data-reveal>
+              <span class="src mono">Medium</span>
+              <h3>OpenSearch Neuronal plugin</h3>
+              <span class="arr" aria-hidden="true">↗</span>
+              <p>Configure the ML-based Neuronal plugin to improve search, contrasting MLT and k‑NN approaches.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="opensource" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-reveal>Open source projects</h2>
+            <p data-reveal>I contribute to and maintain open source projects around Spark, Iceberg, streaming and data engineering. Here are a few repositories:</p>
+          </div>
+          <div id="repos" class="repos"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="wrap">
+          <h2 data-reveal>Let’s build something impactful</h2>
+          <p data-reveal>Reach out for architecture reviews, enablement, or to collaborate on Data &amp; AI content.</p>
+          <div class="actions" data-reveal>
+            <a class="btn btn-solid" href="https://www.linkedin.com/in/acmanjon" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="https://x.com/Neuw84" target="_blank" rel="noopener">X/Twitter</a>
+            <a class="btn btn-line" href="https://instagram.com/acmanjon" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap mono">
         <span>© <span id="year"></span> Ángel Conde Manjón</span>
-        <a class="hover:text-white" href="https://acmanjon.es/">acmanjon.es</a>
+        <a href="https://acmanjon.es/">acmanjon.es</a>
       </div>
     </footer>
-    <!-- Scripts -->
-    <script>
-      // Update footer year
-      document.getElementById('year').textContent = new Date().getFullYear();
-      // Fetch GitHub repositories and render cards
-      function loadRepos() {
-        fetch('https://api.github.com/users/Neuw84/repos?per_page=100')
-          .then(r => r.json())
-          .then(repos => {
-            // sort by stars descending
-            repos.sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
-            const container = document.getElementById('repos');
-            repos.slice(0, 6).forEach(repo => {
-              const card = document.createElement('a');
-              card.className = 'block group rounded-3xl p-6 glass border border-white/10 hover:border-white/20';
-              card.href = repo.html_url;
-              card.target = '_blank';
-              card.rel = 'noopener';
-              card.innerHTML = `
-                <h3 class="font-semibold group-hover:underline">${repo.name}</h3>
-                <p class="mt-2 text-slate-300 text-sm">${repo.description ? repo.description : ''}</p>
-                <span class="mt-3 inline-block text-xs text-slate-400">${repo.stargazers_count} ★</span>
-              `;
-              container.appendChild(card);
-            });
-          })
-          .catch(err => {
-            const container = document.getElementById('repos');
-            const msg = document.createElement('p');
-            msg.className = 'text-slate-400 text-sm';
-            msg.textContent = 'Unable to load repositories at this time.';
-            container.appendChild(msg);
-          });
-      }
-      document.addEventListener('DOMContentLoaded', loadRepos);
-    </script>
+
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js"></script>
+    <script src="assets/site.js" onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>
