@@ -385,6 +385,7 @@ figure { margin: 0; }
 }
 @media (max-width: 48rem) {
   .hero .wrap, .about, .side { grid-template-columns: 1fr; }
+  .side-mark { width: 4.5rem; margin-bottom: 1.1rem; }
   .print { justify-self: start; width: min(100%, 16rem); }
   .index { grid-template-columns: 1fr; }
   .route-rail { left: 0.42rem; }

@@ -230,7 +230,12 @@
     ScrollTrigger.batch(targets, {
       start: 'top 88%', once: true,
       onEnter: function (batch) {
-        gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, overwrite: true });
+        // After a jump (nav link, reload mid-page) everything above arrives in the same
+        // batch: show that at once so only what is on screen takes part in the stagger.
+        var passed = [], visible = [];
+        batch.forEach(function (n) { (n.getBoundingClientRect().bottom < 0 ? passed : visible).push(n); });
+        if (passed.length) gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+        gsap.to(visible, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, overwrite: true });
       }
     });
   }
