@@ -204,20 +204,13 @@ img { display: block; max-width: 100%; }
 .print {
   justify-self: end;
   width: min(100%, 20rem);
-  padding: 0.6rem 0.6rem 0;
+  padding: 0.6rem;
   background: var(--paper-raised);
   border: 1px solid var(--rule);
   box-shadow: 0 1px 0 var(--rule), 0 24px 40px -24px rgba(0, 0, 0, 0.45);
   transform: rotate(2.2deg);
 }
 .print img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.print figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.6rem 0.15rem 0.7rem;
-  color: var(--ink-soft);
-}
 figure { margin: 0; }
 
 /* ---------- Sections ---------- */
