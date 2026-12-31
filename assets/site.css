@@ -358,6 +358,7 @@ figure { margin: 0; }
 
 /* Side project */
 .side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem 4.5rem; align-items: end; }
+.side-mark { width: 6rem; height: auto; margin-bottom: 1.5rem; }
 .side-label { color: var(--sea); }
 .section .side-name { margin-top: 0.75rem; font-weight: 800; font-size: clamp(4rem, 13vw, 9rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--signal); }
 .side-tag { margin-top: 1rem; font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.025em; }
