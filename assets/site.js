@@ -12,12 +12,6 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Remember an explicit language choice so the home page does not redirect against it.
-  var langLink = document.querySelector('.site-nav a.lang');
-  if (langLink) langLink.addEventListener('click', function () {
-    try { localStorage.setItem('lang', langLink.getAttribute('hreflang')); } catch (e) {}
-  });
-
   /* ------------------------------------------------------------------ *
    * Contour map: a drifting noise field drawn as isolines (marching
    * squares). The terrain rises under the pointer.
@@ -178,7 +172,7 @@
         return box.children;
       })
       .catch(function () {
-        box.appendChild(el('p', 'repos-note', box.dataset.error || 'Unable to load repositories right now — they are all on github.com/Neuw84.'));
+        box.appendChild(el('p', 'repos-note', 'Unable to load repositories right now — they are all on github.com/Neuw84.'));
         return [];
       });
   }
