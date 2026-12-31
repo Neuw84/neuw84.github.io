@@ -201,7 +201,7 @@
 
   // Contours drift while the hero is on screen; a hill follows the pointer.
   if (contours) {
-    var DRIFT = 0.6; // speed of the terrain drift; 1 was the original pace
+    var DRIFT = 0.4; // speed of the terrain drift; 1 was the original pace
     var clock = { t: 0 }, running = true, last = 0;
     ScrollTrigger.create({
       trigger: contours.hero, start: 'top bottom', end: 'bottom top',
