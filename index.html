@@ -2,12 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Spanish browsers go to /es/ unless the visitor has picked a language with the EN/ES switch.
+      try {
+        var lang = localStorage.getItem('lang') || (/^es\b/i.test(navigator.language || '') ? 'es' : 'en');
+        if (lang === 'es') location.replace('es/' + location.search + location.hash);
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1715" media="(prefers-color-scheme: dark)" />
     <title>Ángel Conde Manjón · Data & AI · AWS</title>
     <meta name="description" content="Ángel Conde Manjón — Senior Partner Solutions Architect (Data & AI) helping partners build on AWS analytics, Spark, Iceberg, EMR Serverless, and Agentic AI grounded in your data." />
+    <link rel="canonical" href="https://acmanjon.es/" />
+    <link rel="alternate" hreflang="en" href="https://acmanjon.es/" />
+    <link rel="alternate" hreflang="es" href="https://acmanjon.es/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://acmanjon.es/" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="apple-touch-icon" href="assets/apple-icon-180x180.png" />
@@ -25,7 +36,9 @@
           <a href="#experience">Experience</a>
           <a href="#content">Content</a>
           <a href="#opensource">Open&nbsp;Source</a>
+          <a href="#powe" class="keep">Powe</a>
           <a href="#contact" class="keep">Contact</a>
+          <a href="es/" class="keep lang" lang="es" hreflang="es" aria-label="Versión en español">ES</a>
         </nav>
       </div>
     </header>
@@ -203,6 +216,25 @@
             <p data-reveal>I contribute to and maintain open source projects around Spark, Iceberg, streaming and data engineering. Here are a few repositories:</p>
           </div>
           <div id="repos" class="repos"></div>
+        </div>
+      </section>
+
+      <section id="powe" class="section">
+        <div class="wrap side">
+          <div>
+            <img class="side-mark" src="assets/powe-mark.png" alt="Powe logo" width="232" height="288" loading="lazy" data-reveal />
+            <p class="side-label mono" data-reveal>Side project · iOS · Android · Web</p>
+            <h2 class="side-name" data-reveal>Powe</h2>
+            <p class="side-tag" data-reveal>Your mountain. Together.</p>
+          </div>
+          <div>
+            <p data-reveal>The ski and snowboard app I build in my spare time. Record your days on skis, a snowboard or a tour, see where your crew is on the mountain in real time, and check the weather, fresh snow and 3D maps for every resort.</p>
+            <div class="actions" data-reveal>
+              <a class="btn btn-solid" href="https://apps.apple.com/app/powe/id6832293857" target="_blank" rel="noopener">App Store <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=app.powe" target="_blank" rel="noopener">Google Play</a>
+              <a class="btn btn-line" href="https://powe.app" target="_blank" rel="noopener">powe.app</a>
+            </div>
+          </div>
         </div>
       </section>
 

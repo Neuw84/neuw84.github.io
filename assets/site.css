@@ -125,7 +125,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: -0.02em;
 }
 .brand span { color: var(--ink-soft); white-space: nowrap; }
-.site-nav { display: flex; gap: 1.5rem; }
+.site-nav { display: flex; align-items: center; gap: 1.5rem; }
 .site-nav a {
   text-decoration: none;
   color: var(--ink-soft);
@@ -133,6 +133,8 @@ img { display: block; max-width: 100%; }
   transition: color 0.2s;
 }
 .site-nav a:hover { color: var(--signal); }
+.site-nav a.lang { color: var(--ink); border: 1px solid var(--rule); border-radius: 999px; padding: 0.1rem 0.55rem; }
+.site-nav a.lang:hover { color: var(--signal); border-color: var(--signal); }
 
 /* ---------- Hero ---------- */
 
@@ -356,6 +358,14 @@ figure { margin: 0; }
 .repo .meta { color: var(--sea); display: flex; gap: 1rem; }
 .repos-note { color: var(--ink-soft); }
 
+/* Side project */
+.side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem 4.5rem; align-items: end; }
+.side-mark { width: 6rem; height: auto; margin-bottom: 1.5rem; }
+.side-label { color: var(--sea); }
+.section .side-name { margin-top: 0.75rem; font-weight: 800; font-size: clamp(4rem, 13vw, 9rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--signal); }
+.side-tag { margin-top: 1rem; font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.025em; }
+.side > div:last-child > p { color: var(--ink-soft); font-size: 1.15rem; max-width: 36rem; }
+
 /* Contact */
 .contact h2 { font-size: clamp(2.4rem, 7vw, 5.2rem); max-width: 14ch; line-height: 0.95; }
 .contact p { margin-top: 1.5rem; max-width: 34rem; color: var(--ink-soft); font-size: 1.15rem; }
@@ -376,7 +386,8 @@ figure { margin: 0; }
   .trio { grid-template-columns: 1fr; gap: 2rem; }
 }
 @media (max-width: 48rem) {
-  .hero .wrap, .about { grid-template-columns: 1fr; }
+  .hero .wrap, .about, .side { grid-template-columns: 1fr; }
+  .side-mark { width: 4.5rem; margin-bottom: 1.1rem; }
   .print { justify-self: start; width: min(100%, 16rem); }
   .index { grid-template-columns: 1fr; }
   .route-rail { left: 0.42rem; }

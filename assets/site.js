@@ -12,6 +12,12 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Remember an explicit language choice so the home page does not redirect against it.
+  var langLink = document.querySelector('.site-nav a.lang');
+  if (langLink) langLink.addEventListener('click', function () {
+    try { localStorage.setItem('lang', langLink.getAttribute('hreflang')); } catch (e) {}
+  });
+
   /* ------------------------------------------------------------------ *
    * Contour map: a drifting noise field drawn as isolines (marching
    * squares). The terrain rises under the pointer.
@@ -172,7 +178,7 @@
         return box.children;
       })
       .catch(function () {
-        box.appendChild(el('p', 'repos-note', 'Unable to load repositories right now — they are all on github.com/Neuw84.'));
+        box.appendChild(el('p', 'repos-note', box.dataset.error || 'Unable to load repositories right now — they are all on github.com/Neuw84.'));
         return [];
       });
   }
@@ -230,7 +236,12 @@
     ScrollTrigger.batch(targets, {
       start: 'top 88%', once: true,
       onEnter: function (batch) {
-        gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, overwrite: true });
+        // After a jump (nav link, reload mid-page) everything above arrives in the same
+        // batch: show that at once so only what is on screen takes part in the stagger.
+        var passed = [], visible = [];
+        batch.forEach(function (n) { (n.getBoundingClientRect().bottom < 0 ? passed : visible).push(n); });
+        if (passed.length) gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+        gsap.to(visible, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, overwrite: true });
       }
     });
   }
