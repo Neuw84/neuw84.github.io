@@ -201,6 +201,7 @@
 
   // Contours drift while the hero is on screen; a hill follows the pointer.
   if (contours) {
+    var DRIFT = 0.6; // speed of the terrain drift; 1 was the original pace
     var clock = { t: 0 }, running = true, last = 0;
     ScrollTrigger.create({
       trigger: contours.hero, start: 'top bottom', end: 'bottom top',
@@ -208,7 +209,7 @@
     });
     gsap.ticker.add(function (time) {
       if (!running || document.hidden || time - last < 1 / 32) return;
-      clock.t += Math.min(time - last, 0.1);
+      clock.t += Math.min(time - last, 0.1) * DRIFT;
       last = time;
       contours.draw(clock.t);
     });
